@@ -1,0 +1,6 @@
+@import url('./variables.css');
+@import url('./reset.css');
+
+#app {
+  min-height: 100vh;
+}
