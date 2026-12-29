@@ -6,6 +6,8 @@
 
 html {
   line-height: 1.5;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   text-size-adjust: 100%;
 }
 
@@ -61,4 +63,10 @@ canvas {
 
 code {
   font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

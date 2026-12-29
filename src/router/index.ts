@@ -6,7 +6,7 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: '首页' },
+    meta: { title: '作品集' },
   },
   {
     path: '/:pathMatch(.*)*',

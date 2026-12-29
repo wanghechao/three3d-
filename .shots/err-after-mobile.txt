@@ -1,0 +1,4 @@
+[35216:39028:1229/173451.864:ERROR:components\named_mojo_ipc_server\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)
+[35216:39028:1229/173452.523:ERROR:chrome\browser\importer\edge_china_browsers\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.
+[35216:38352:1229/173452.797:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+335065 bytes written to file C:\mywork\.shots\after-mobile.png

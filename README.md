@@ -1,10 +1,10 @@
 # MyWork
 
-基于 Vite + Vue 3 + TypeScript 的前端工程，首页展示由 Three.js 程序化生成的 3D 模型。
+基于 Vite + Vue 3 + TypeScript 的个人作品集。首页采用「纸质特刊」的编辑排版风格，收录曾经做过的项目：包含两个可交互的 Three.js 程序化 3D 场景、作品索引与制作说明。
 
 ## 环境要求
 
-- Node.js：`^22.22.2 || ^24.15.0 || >=26.0.0`
+- Node.js：`^22.22.2 || ^24.15.0 || ^26.0.0`
 - 包管理器：pnpm 10+
 
 ## 快速开始
@@ -30,6 +30,18 @@ pnpm dev
 | `pnpm test` / `pnpm test:coverage`        | 运行单元测试 / 生成覆盖率报告 |
 | `pnpm check`                              | 依次执行全部质量检查          |
 
+## 页面结构
+
+首页 `src/views/HomeView.vue` 由五个部分组成：
+
+1. **首屏**：大号衬线标题、本期目录与数据概览（项目数、可交互模型数等），顶部有滚动进度条。
+2. **01 交互展台**：两个 3D 模型之间切换，展示模型介绍、参数与操作提示。
+3. **02 作品索引**：数据驱动的项目卡片，封面由 CSS / SVG 程序化绘制；可交互项目可一键回到展台。
+4. **03 制作说明**：介绍作品集本身使用到的技术栈与工程化配置。
+5. **页脚**：品牌字标与回到顶部。
+
+细节：纸张颗粒叠加层、跑马灯色带、`v-reveal` 滚动显现动画、响应式断点，以及对 `prefers-reduced-motion` 的适配。
+
 ## 目录结构
 
 ```text
@@ -41,8 +53,10 @@ pnpm dev
 ├─ src/
 │  ├─ api/                    # 接口模块
 │  ├─ assets/                 # 需要构建处理的资源
-│  ├─ components/             # 3D 模型组件（收银机、数鱼苗机）
+│  ├─ components/             # 3D 模型组件（收银机、数鱼苗机）与程序化项目封面
 │  ├─ composables/            # 组合式函数
+│  ├─ data/                   # 作品集项目数据（projects.ts）
+│  ├─ directives/             # 自定义指令（v-reveal 滚动显现）
 │  ├─ router/                 # 路由配置
 │  ├─ stores/                 # Pinia 状态管理
 │  ├─ styles/                 # 全局样式与设计变量
@@ -57,10 +71,18 @@ pnpm dev
 
 ## 3D 模型展示
 
-- 首页可在「数鱼苗机」与「收银机」两个模型之间切换。
+- 展台可在「数鱼苗机」与「收银机」两个模型之间切换，作品索引中的「进入 3D 展台」也会联动切换。
 - 数鱼苗机模型定义在 `src/three/fishCounter.ts`，组件为 `src/components/FishCounter3D.vue`。
 - 收银机模型定义在 `src/three/cashRegister.ts`，组件为 `src/components/CashRegister3D.vue`，数字按键支持点击与键盘输入。
-- 两个场景均支持拖动旋转、滚轮缩放、自动旋转开关与重置视角。
+- 两个场景均支持拖动旋转、滚轮缩放、自动旋转开关与重置视角，且不加载任何外部模型文件。
+
+## 新增项目
+
+作品数据集中在 `src/data/projects.ts`：
+
+- 在 `projects` 数组中追加条目即可出现在首屏目录与作品索引中。
+- 将 `interactive` 设为 `true` 并扩展 `InteractiveProjectKey`，项目会出现在展台切换器中。
+- 封面在 `src/components/ProjectCover.vue` 中按 `cover` 字段选择样式，可继续追加新的程序化封面。
 
 ## 环境变量
 
@@ -76,6 +98,7 @@ pnpm dev
 
 - 路径别名 `@` 指向 `src`。
 - 路由在 `src/router/index.ts` 中集中配置，页面标题通过 `meta.title` 设置。
+- 设计变量集中在 `src/styles/variables.css`：纸色 `--paper`、墨色 `--ink`、朱红 `--vermilion`，以及衬线 / 拉丁 / 等宽字体栈。
 - 请求封装位于 `src/utils/http.ts`，可在 `http` 实例上追加拦截器。
 - 提交信息遵循 Conventional Commits（如 `feat: 新增首页`、`fix: 修复样式问题`）。
 - 提交前自动执行 lint-staged，提交信息由 commitlint 校验。

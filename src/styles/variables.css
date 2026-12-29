@@ -1,33 +1,43 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --color-bg: #f5f7fa;
-  --color-surface: #fff;
-  --color-text: #18202c;
-  --color-text-muted: #5f6b7a;
-  --color-border: #e4e9f0;
-  --color-primary: #2f9e6f;
-  --color-primary-soft: #e7f6ee;
-  --color-on-primary: #fff;
-  --shadow-card: 0 24px 60px rgb(23 32 44 / 10%);
+  /* 纸感编辑风配色 */
+  --paper: #f2ecdf;
+  --paper-deep: #e9e1cf;
+  --paper-soft: #faf5e9;
+  --ink: #14130f;
+  --ink-soft: #3b362b;
+  --muted: #726a5a;
+  --faint: #9c9280;
+  --rule: rgb(20 19 15 / 14%);
+  --rule-strong: rgb(20 19 15 / 32%);
+  --vermilion: #d8481f;
+  --vermilion-deep: #b93a17;
+  --pine: #0c2521;
+  --mint: #8ff0c8;
+  --cream: #f7f1e3;
+
+  /* 语义别名 */
+  --color-bg: var(--paper);
+  --color-surface: var(--paper-soft);
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-border: var(--rule);
+  --color-primary: var(--vermilion);
+  --color-primary-soft: #f6dfd3;
+  --color-on-primary: #fff7ed;
+  --shadow-card: 0 30px 70px rgb(46 32 12 / 18%);
+
+  /* 字体 */
   --font-sans:
-    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system,
-    sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', consolas, monospace;
-  --radius-card: 20px;
-  --radius-pill: 999px;
-}
+    'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
+  --font-latin: 'Palatino Linotype', palatino, 'Iowan Old Style', georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', consolas, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0f141b;
-    --color-surface: #171e28;
-    --color-text: #edf2f7;
-    --color-text-muted: #98a5b5;
-    --color-border: #273242;
-    --color-primary: #5bd39f;
-    --color-primary-soft: #173326;
-    --color-on-primary: #0f141b;
-    --shadow-card: 0 24px 60px rgb(0 0 0 / 35%);
-  }
+  /* 布局 */
+  --page-max: 1440px;
+  --page-pad: clamp(20px, 4vw, 56px);
+  --radius-card: 22px;
+  --radius-pill: 999px;
 }
