@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import CashRegister3D from '@/components/CashRegister3D.vue'
 import FishCounter3D from '@/components/FishCounter3D.vue'
 import ProjectCover from '@/components/ProjectCover.vue'
+import { useSectionPager } from '@/composables/useSectionPager'
 import { vReveal } from '@/directives/reveal'
 import {
   isInteractive,
@@ -30,6 +31,13 @@ const featuredTabs = computed(() =>
 )
 
 const showcaseRef = ref<HTMLElement | null>(null)
+const indexRef = ref<HTMLElement | null>(null)
+const colophonRef = ref<HTMLElement | null>(null)
+const footerRef = ref<HTMLElement | null>(null)
+
+// 从「交互展台」开始按停靠点逐节翻页；作品索引内部恢复原生滚动
+useSectionPager([showcaseRef, indexRef, colophonRef, footerRef], { freeScroll: [indexRef] })
+
 const activeModel = ref<InteractiveProjectKey>('fish')
 const currentModel = computed<InteractiveProject>(() => {
   const model = showcaseProjects.value.find((project) => project.key === activeModel.value)
@@ -113,7 +121,8 @@ onBeforeUnmount(() => {
           </span>
         </h1>
         <p class="hero-lead">
-          从 Three.js 程序化建模到前端工程化。这里收录了我做过的项目：有的能转一转、点一点、上手把玩，
+          从 Three.js
+          程序化建模到前端工程化。这里收录了我做过的项目：有的能转一转、点一点、上手把玩，
           有的藏在页面背后，撑着这本作品集本身。
         </p>
         <div class="hero-actions">
@@ -181,7 +190,7 @@ onBeforeUnmount(() => {
             </h2>
           </div>
           <p class="section-note">
-            两台可以上手把玩的 3D 机器。拖动旋转、滚轮缩放，或者按下按钮，看它们动起来。
+            两台可以上手把玩的 3D 机器。拖动旋转，按住 Ctrl 滚轮缩放，或者按下按钮，看它们动起来。
           </p>
         </header>
 
@@ -235,7 +244,7 @@ onBeforeUnmount(() => {
       </section>
     </div>
 
-    <section id="index" class="section archive" aria-labelledby="archive-title">
+    <section id="index" ref="indexRef" class="section archive" aria-labelledby="archive-title">
       <header class="section-head">
         <div>
           <p class="section-kicker">Project Index</p>
@@ -295,7 +304,12 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section id="colophon" class="section colophon" aria-labelledby="colophon-title">
+    <section
+      id="colophon"
+      ref="colophonRef"
+      class="section colophon"
+      aria-labelledby="colophon-title"
+    >
       <header class="section-head">
         <div>
           <p class="section-kicker">Colophon</p>
@@ -349,7 +363,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <footer class="footer">
+    <footer ref="footerRef" class="footer">
       <div class="footer-inner">
         <p class="footer-kicker">Thanks for scrolling</p>
         <p class="footer-word" aria-hidden="true">MYWORK<span class="footer-dot">.</span></p>

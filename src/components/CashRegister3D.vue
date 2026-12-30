@@ -27,6 +27,7 @@ import {
   pressRegisterKey,
   type RegisterState,
 } from '@/utils/keypad'
+import { handleSceneWheel } from '@/utils/wheel'
 
 const containerRef = ref<HTMLDivElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
@@ -314,6 +315,8 @@ function initScene(): void {
     orbit.autoRotate = autoRotate.value
     orbit.autoRotateSpeed = 0.75
     orbit.addEventListener('start', handleControlStart)
+    // 单指上下滑交给页面滚动，横向拖动仍可旋转模型
+    canvas.style.touchAction = 'pan-y'
 
     // Studio lighting
     activeScene.add(new AmbientLight(0xbcd6cf, 0.28))
@@ -390,11 +393,16 @@ watch(autoRotate, (value) => {
 })
 
 onMounted(() => {
+  containerRef.value?.addEventListener('wheel', handleSceneWheel, {
+    capture: true,
+    passive: true,
+  })
   initScene()
   window.addEventListener('keydown', handleKeydown)
 })
 
 onBeforeUnmount(() => {
+  containerRef.value?.removeEventListener('wheel', handleSceneWheel, { capture: true })
   window.removeEventListener('keydown', handleKeydown)
   disposeScene()
 })
@@ -456,7 +464,7 @@ onBeforeUnmount(() => {
   height: 100%;
   cursor: grab;
   opacity: 0;
-  touch-action: none;
+  touch-action: pan-y;
   transition: opacity 0.6s ease;
 }
 
